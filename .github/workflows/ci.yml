@@ -1,0 +1,21 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-python@v7.0.0
+        with:
+          python-version: "3.11"
+      - name: Run tests
+        run: python3 -m unittest discover -s plugins/codex-korean-editor/tests -v
+      - name: Compile scripts
+        run: python3 -m compileall -q plugins/codex-korean-editor/scripts

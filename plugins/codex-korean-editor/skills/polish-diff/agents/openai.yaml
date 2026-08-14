@@ -1,0 +1,4 @@
+interface:
+  display_name: "Polish Diff"
+  short_description: "Safe Korean prose editing for current Git changes"
+  default_prompt: "Use $polish-diff to refine the Korean prose in my current changes."

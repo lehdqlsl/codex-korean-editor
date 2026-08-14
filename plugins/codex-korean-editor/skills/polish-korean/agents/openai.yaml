@@ -1,0 +1,4 @@
+interface:
+  display_name: "Polish Korean"
+  short_description: "Natural Korean editing with factual fidelity checks"
+  default_prompt: "Use $polish-korean to refine this Korean draft while preserving its meaning."

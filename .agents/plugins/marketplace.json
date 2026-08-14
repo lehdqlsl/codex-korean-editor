@@ -1,0 +1,20 @@
+{
+  "name": "codex-korean-editor",
+  "interface": {
+    "displayName": "Codex Korean Editor"
+  },
+  "plugins": [
+    {
+      "name": "codex-korean-editor",
+      "source": {
+        "source": "local",
+        "path": "./plugins/codex-korean-editor"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Audit Korean"
+  short_description: "Meaning-drift and protected-token audit for Korean"
+  default_prompt: "Use $audit-korean to compare these Korean drafts for meaning drift."
