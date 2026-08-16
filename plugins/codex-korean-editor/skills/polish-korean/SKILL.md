@@ -14,7 +14,7 @@ Edit Korean prose surgically. Improve phrasing and rhythm without replacing the 
    - Read a specified `.txt` or `.md` file. Do not modify the file unless the user asks for an edit.
    - Infer the genre and register from the text; prefer an explicit user choice.
 2. Read `references/style-guide.md` before editing.
-3. Resolve this skill's directory, then run `../../scripts/scan_korean_style.py` against the input when it is available as a file. For pasted text, use a narrowly scoped temporary directory.
+3. When local file and script execution are available, resolve this skill's directory and run `../../scripts/scan_korean_style.py` against the input. For pasted text, use a narrowly scoped temporary directory. If execution is unavailable, continue with a manual scan using `references/style-guide.md`; do not imply that the deterministic scanner ran.
 4. Protect code fences, inline code, commands, paths, URLs, Markdown link targets, dates, quantities, names, direct quotations, and legal citations.
 5. Revise only passages with a concrete problem. Preserve paragraph order and document structure unless the user requests restructuring.
    - When a meta-frame such as `핵심은 ... 점이다` or `중요한 것은 ... 것이다` merely wraps a concrete fact, state the fact directly.
@@ -23,11 +23,13 @@ Edit Korean prose surgically. Improve phrasing and rhythm without replacing the 
 6. Choose a mode:
    - **Quick**: short, low-risk copy. Edit once and self-check.
    - **Standard**: normal default. Diagnose, edit, then compare against the source.
-   - **Strict**: use when the user asks for strict review, the text exceeds about 5,000 Korean characters, or the document is externally sensitive. After producing a draft, delegate two independent read-only reviews in parallel: one for meaning fidelity and one for Korean naturalness. Give each reviewer only the source, draft, and relevant rubric. Reconcile their findings in the main thread.
-7. Save the source and revision to separate temporary files and run `../../scripts/verify_fidelity.py <source> <revision> --format json`.
+   - **Strict**: use when the user asks for strict review, the text exceeds about 5,000 Korean characters, or the document is externally sensitive. After producing a draft, run two independent read-only reviews: one for meaning fidelity and one for Korean naturalness. Delegate them in parallel when independent reviewers are available; otherwise perform two clearly separated sequential passes. Give each pass only the source, draft, and relevant rubric, then reconcile the findings.
+7. When local file and script execution are available, save the source and revision to separate temporary files and run `../../scripts/verify_fidelity.py <source> <revision> --format json`.
    - Fix any protected-token failure.
    - Treat a high change-rate warning as a reason to reduce the edit, not as a quality target.
-8. Return the revised text directly unless the user requested an in-place file edit. Keep the summary to one or two lines and report any unresolved fidelity concern.
+   - If execution is unavailable, compare protected elements manually against the source and label the result as a manual fidelity check.
+   - Remove temporary files after the check.
+8. Return the revised text directly unless the user requested an in-place file edit. Keep the summary to one or two lines, state whether verification was deterministic or manual, and report any unresolved fidelity concern.
 
 ## Boundaries
 

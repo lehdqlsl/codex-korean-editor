@@ -83,6 +83,42 @@ class PackageTests(unittest.TestCase):
             (PLUGIN_ROOT / manifest["interface"]["composerIcon"]).resolve().is_file()
         )
 
+    def test_public_listing_metadata_and_policies(self) -> None:
+        manifest = json.loads(
+            (PLUGIN_ROOT / ".codex-plugin/plugin.json").read_text(encoding="utf-8")
+        )
+        interface = manifest["interface"]
+        self.assertEqual(manifest["version"], "0.2.0")
+        self.assertEqual(len(interface["defaultPrompt"]), 3)
+        self.assertTrue(interface["privacyPolicyURL"].startswith("https://"))
+        self.assertTrue(interface["termsOfServiceURL"].startswith("https://"))
+        self.assertTrue((REPOSITORY_ROOT / "PRIVACY.md").is_file())
+        self.assertTrue((REPOSITORY_ROOT / "TERMS.md").is_file())
+        self.assertTrue((REPOSITORY_ROOT / "SUPPORT.md").is_file())
+        self.assertTrue((PLUGIN_ROOT / interface["logo"]).resolve().is_file())
+
+    def test_submission_materials_have_required_cases(self) -> None:
+        submission = (REPOSITORY_ROOT / "submission/portal-copy.md").read_text(
+            encoding="utf-8"
+        )
+        self.assertEqual(len(re.findall(r"^### Positive [1-5]$", submission, re.M)), 5)
+        self.assertEqual(len(re.findall(r"^### Negative [1-3]$", submission, re.M)), 3)
+        self.assertIn("Initial public submission", submission)
+
+    def test_skills_include_cross_surface_fallbacks(self) -> None:
+        polish = (PLUGIN_ROOT / "skills/polish-korean/SKILL.md").read_text(
+            encoding="utf-8"
+        )
+        audit = (PLUGIN_ROOT / "skills/audit-korean/SKILL.md").read_text(
+            encoding="utf-8"
+        )
+        diff = (PLUGIN_ROOT / "skills/polish-diff/SKILL.md").read_text(
+            encoding="utf-8"
+        )
+        self.assertIn("If execution is unavailable", polish)
+        self.assertIn("If execution is unavailable", audit)
+        self.assertIn("If not, do not simulate a diff", diff)
+
     def test_skill_metadata_is_complete(self) -> None:
         for skill_dir in sorted((PLUGIN_ROOT / "skills").iterdir()):
             skill_text = (skill_dir / "SKILL.md").read_text(encoding="utf-8")
