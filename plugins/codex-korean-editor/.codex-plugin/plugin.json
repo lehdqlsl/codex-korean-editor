@@ -1,7 +1,7 @@
 {
   "name": "codex-korean-editor",
-  "version": "0.1.0",
-  "description": "Polish Korean prose written with Codex and verify that facts, code, links, and formatting stay intact.",
+  "version": "0.2.0",
+  "description": "Polish Korean prose across ChatGPT and Codex while preserving facts, code, links, and formatting.",
   "author": {
     "name": "lehdqlsl",
     "url": "https://github.com/lehdqlsl"
@@ -14,17 +14,20 @@
   "interface": {
     "displayName": "Codex Korean Editor",
     "shortDescription": "Natural Korean editing with fidelity checks.",
-    "longDescription": "Refine Korean drafts and repository prose while preserving facts, code spans, commands, paths, links, quotations, and document structure. Includes an independent meaning-drift audit.",
+    "longDescription": "Refine Korean drafts on ChatGPT web, desktop, and mobile, or edit repository prose in Codex. Preserve facts, code spans, commands, paths, links, quotations, and document structure, with an independent meaning-drift audit.",
     "developerName": "lehdqlsl",
     "category": "Productivity",
     "capabilities": ["Read", "Write"],
     "websiteURL": "https://github.com/lehdqlsl/codex-korean-editor",
+    "privacyPolicyURL": "https://github.com/lehdqlsl/codex-korean-editor/blob/main/PRIVACY.md",
+    "termsOfServiceURL": "https://github.com/lehdqlsl/codex-korean-editor/blob/main/TERMS.md",
     "defaultPrompt": [
       "이 한국어 초안을 자연스럽게 다듬고 의미 보존도 확인해줘.",
-      "현재 변경분의 한국어 문서만 자연스럽게 윤문해줘.",
-      "원문과 윤문본 사이에 의미가 달라진 곳이 있는지 검토해줘."
+      "원문과 수정본을 비교해 의미가 달라진 곳을 찾아줘.",
+      "현재 Git 변경분의 한국어 문서만 안전하게 윤문해줘."
     ],
     "brandColor": "#315C49",
-    "composerIcon": "./assets/icon.svg"
+    "composerIcon": "./assets/icon.svg",
+    "logo": "./assets/icon.svg"
   }
 }
